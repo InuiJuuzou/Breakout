@@ -1,0 +1,8 @@
+x86-windows/
+x86-windows/include/
+x86-windows/include/qoi.h
+x86-windows/share/
+x86-windows/share/qoi/
+x86-windows/share/qoi/copyright
+x86-windows/share/qoi/vcpkg.spdx.json
+x86-windows/share/qoi/vcpkg_abi_info.txt

@@ -1,0 +1,13 @@
+x86-windows/
+x86-windows/include/
+x86-windows/include/mmx/
+x86-windows/include/mmx/json.h
+x86-windows/include/mmx/sched.h
+x86-windows/include/mmx/sdefl.h
+x86-windows/include/mmx/sinfl.h
+x86-windows/include/mmx/web.h
+x86-windows/share/
+x86-windows/share/mmx/
+x86-windows/share/mmx/copyright
+x86-windows/share/mmx/vcpkg.spdx.json
+x86-windows/share/mmx/vcpkg_abi_info.txt
