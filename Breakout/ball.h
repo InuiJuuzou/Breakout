@@ -3,16 +3,17 @@
 
 struct Ball
 {
+	//Должно быть приватным?
 	Vector2 ballPosition;
 	float ballSpeadX;
 	float ballSpeadY;
 	int ballRadius;
 
-	Ball(float xCoordinat, float yCoordinat, float speadX, float speadY, int radius) : ballSpeadX(speadX), ballSpeadY(speadY), ballRadius(radius)
+	Ball(float speadX, float speadY, int radius) : ballSpeadX(speadX), ballSpeadY(speadY), ballRadius(radius)
 	{
-		ballPosition.x = xCoordinat;
-		ballPosition.y = yCoordinat;
+		ballPosition = GeneratorRandomPosition();
 	}
 	Ball(Vector2 position, float speadX, float speadY, int radius) : ballPosition(position) ,ballSpeadX(speadX), ballSpeadY(speadY), ballRadius(radius){}
 	void Draw();
+	Vector2 GeneratorRandomPosition();
 };

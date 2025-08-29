@@ -2,10 +2,15 @@
 
 Rectangle Box :: GetRect()
 {
-	return Rectangle{ xCordinate - width / 2, yCordinate - height / 2,10,100 };
+	return Rectangle{ xCordinate - width / 2 , yCordinate , width, height };
 }
 
 void Box :: Draw()
 {
-	DrawRectangleRec(this -> GetRect(), WHITE);
+	DrawRectangleRec(GetRect(), WHITE);
+}
+
+void BreakBox::Draw()
+{
+	DrawRectangleRounded(GetRect(), 0.7,5, color);
 }
