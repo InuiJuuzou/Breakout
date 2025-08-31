@@ -1,19 +1,27 @@
 #pragma once
-#include "raylib.h"
+#include "GameObject.h"
 
-struct Ball
+class Ball : public IGameObject
 {
-	//Должно быть приватным?
-	Vector2 ballPosition;
-	float ballSpeadX;
-	float ballSpeadY;
-	int ballRadius;
+public:
+	Ball(float speadX, float speadY, int radius);
+	Ball(Vector2 position, float speadX, float speadY, int radius);
+	~Ball() override;
 
-	Ball(float speadX, float speadY, int radius) : ballSpeadX(speadX), ballSpeadY(speadY), ballRadius(radius)
-	{
-		ballPosition = GeneratorRandomPosition();
-	}
-	Ball(Vector2 position, float speadX, float speadY, int radius) : ballPosition(position) ,ballSpeadX(speadX), ballSpeadY(speadY), ballRadius(radius){}
-	void Draw();
+	void Update() override;
+	void Draw() const override;
+	void OnCollision() override;
+	Rectangle GetRect() const override;
+	bool IsActive() const override { return true; }
+
+	bool CheckCollision(Rectangle rect);
+
+private:
 	Vector2 GeneratorRandomPosition();
+
+private:
+	Vector2 m_ballPosition;
+	float m_ballSpeadX;
+	float m_ballSpeadY;
+	int m_ballRadius;
 };

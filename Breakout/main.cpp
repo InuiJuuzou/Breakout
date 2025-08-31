@@ -1,85 +1,42 @@
 #include "raylib.h"
 #include "ball.h"
 #include "box.h"
-#include <list>
-
-#define WIDTH 800
-#define HEIGTH 600
-#define FPS 60
+#include "GameManager.h"
 
 void windowSetting();
-
-void drawLine(std::list<BreakBox> line)
-{
-	for(auto it = line.begin(); it != line.end(); ++it)
-	{
-		(*it).Draw();
-	}
-}
 
 int main()
 {
 	windowSetting();
 
 	Ball ball(200.0f, 300.0f, 10);
-	Racket racket(400.0 ,500.0,100.0,10.0);
-	std::list<BreakBox> line1;
-	std::list<BreakBox> line2;
-	std::list<BreakBox> line3;
-	
+	Racket racket(400.0f, 500.0f, 100.0f, 10.0f, WHITE);
+	std::vector<BreakBox> line1;
+	std::vector<BreakBox> line2;
+	std::vector<BreakBox> line3;
+
+	GameManager manager;
+	manager.AddBall(&ball);
+	manager.AddGameObject(&racket);
+
 	float shear = 0;
-	
 	for (size_t i = 0; i < 5; ++i)
 	{
-		BreakBox bBox(0.0f + shear, 0.0f, DARKGREEN);
+		BreakBox bBox(0.0f + shear, 0.0f, 160, 30, DARKGREEN);
 		line1.push_back(bBox);
-		shear += bBox.width;
+		shear += bBox.GetWidth();
 	}
 
+	for (size_t i = 0; i < 5; ++i)
+	{
+		manager.AddGameObject(&(line1[i]));
+	}
 
-	
 	//game loop
 	while(!WindowShouldClose())
 	{
-		ball.ballPosition.x += ball.ballSpeadX * GetFrameTime();//дл€ более точной скорости при разной герцовки
-		ball.ballPosition.y += ball.ballSpeadY * GetFrameTime();
-
-		//ѕроверка вылета за пределы экрана путем изменени€ вектора скорости
-		if (ball.ballPosition.y >= (GetScreenHeight() - ball.ballRadius))
-		{
-			//проигрышь
-			ball.ballSpeadY *= -1.0f;//заглушка
-		}
-		if (ball.ballPosition.y <= ball.ballRadius)
-		{
-			ball.ballSpeadY *= -1.0f;
-		}
-		if (ball.ballPosition.x >= (GetScreenWidth() - ball.ballRadius) || ball.ballPosition.x <= ball.ballRadius)
-		{
-			ball.ballSpeadX *= -1.0f;
-		}
-		//управление
-		if (IsKeyDown(KEY_RIGHT) && racket.xCordinate < WIDTH - (racket.width / 2))
-		{
-			racket.xCordinate += 5;
-		}
-		if (IsKeyDown(KEY_LEFT) && racket.xCordinate > 0 + (racket.width / 2))
-		{
-			racket.xCordinate -= 5;
-		}
-		//ѕопадание по м€чу
-		if (CheckCollisionCircleRec(ball.ballPosition, ball.ballRadius, racket.GetRect()))
-		{
-			ball.ballSpeadY *= -1.0f;
-		}
-
-		//рисование всего
-		BeginDrawing();
-			ClearBackground(BLACK);
-			ball.Draw();
-			racket.Draw();
-			drawLine(line1);
-		EndDrawing();
+		manager.Update();
+		manager.Draw();
 	}
 }
 

@@ -1,42 +1,64 @@
 #pragma once
 
-#include "raylib.h"
+#include "GameObject.h"
 
-struct Box
+class Box : public IGameObject
 {
-	float xCordinate = 0;
-	float yCordinate = 0;
-	float width = 0;
-	float height = 0;
+public:
+	Box(float x, float y, float width, float height, Color color) :
+		m_xCordinate(x),
+		m_yCordinate(y),
+		m_width(width),
+		m_height(height),
+		m_color(color)
+	{}
+	~Box() override;
 
-	Box() {}
-	Box(float x, float y, float width, float height) : xCordinate(x), yCordinate(y), width(width), height(height){}
-	Rectangle GetRect();
-	void Draw();
+	Rectangle GetRect() const override;
+
+	void Update() override;
+	void Draw() const override;
+	void OnCollision() override;
+	bool IsActive() const override { return true; }
+
+	float GetWidth() const { return m_width; }
+
+protected:
+	Color m_color = WHITE;
+	float m_xCordinate = 0;
+	float m_yCordinate = 0;
+	float m_width = 0;
+	float m_height = 0;
 };
 
-struct Racket : Box
+class Racket : public Box
 {
-	Color color = WHITE;
-	Racket(float x, float y, float widthRoc, float heightRoc)
+public:
+	Racket(float x, float y, float width, float height, Color color) :
+		Box (x, y, width, height, color)
 	{
-		xCordinate = x;
-		yCordinate = y;
-		width = widthRoc;
-		height = heightRoc;
 	}
+
+	~Racket() override {};
+
+	void Update() override;
 };
 
-struct BreakBox : Box
+class BreakBox : public Box
 {
-	Color color = WHITE;
-	BreakBox(float x, float y, Color color)
+public:
+	BreakBox(float x, float y, float width, float height, Color color) :
+		Box(x, y, width, height, color)
 	{
-		xCordinate = x;
-		yCordinate = y;
-		color = color;
-		width = 160;
-		height = 30;
 	}
-	void Draw();
+
+	~BreakBox() override {};
+
+	void Update() override;
+	void Draw() const override;
+	void OnCollision() override;
+	bool IsActive() const override { return isActive; }
+
+private:
+	bool isActive = true;
 };

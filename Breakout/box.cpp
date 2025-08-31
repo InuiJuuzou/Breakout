@@ -1,16 +1,53 @@
 #include "box.h"
+#include "GameManager.h"
 
-Rectangle Box :: GetRect()
+Box::~Box()
 {
-	return Rectangle{ xCordinate - width / 2 , yCordinate , width, height };
 }
 
-void Box :: Draw()
+Rectangle Box::GetRect() const
 {
-	DrawRectangleRec(GetRect(), WHITE);
+	return Rectangle{ m_xCordinate - m_width / 2 , m_yCordinate , m_width, m_height };
 }
 
-void BreakBox::Draw()
+void Box::Update()
 {
-	DrawRectangleRounded(GetRect(), 0.7,5, color);
+}
+
+void Box::Draw() const
+{
+	DrawRectangleRec(GetRect(), m_color);
+}
+
+void Box::OnCollision()
+{
+}
+
+void Racket::Update()
+{
+	//управление
+	if (IsKeyDown(KEY_RIGHT) && m_xCordinate < WIDTH - (m_width / 2))
+	{
+		m_xCordinate += 5;
+	}
+	if (IsKeyDown(KEY_LEFT) && m_xCordinate > 0 + (m_width / 2))
+	{
+		m_xCordinate -= 5;
+	}
+}
+
+void BreakBox::Update()
+{
+}
+
+void BreakBox::Draw() const
+{
+	if (isActive) {
+		DrawRectangleRounded(GetRect(), 0.7,5, m_color);
+	}
+}
+
+void BreakBox::OnCollision()
+{
+	isActive = false;
 }
