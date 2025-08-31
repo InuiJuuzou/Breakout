@@ -44,6 +44,11 @@ void Ball::OnCollision()
 	m_ballSpeadY *= -1.0f;
 }
 
+Rectangle Ball::GetRect() const
+{
+	return Rectangle{ m_ballPosition.x - m_ballRadius / 2 , m_ballPosition.y , (float)m_ballRadius, (float)m_ballRadius };
+}
+
 bool Ball::CheckCollision(Rectangle rect)
 {
 	//Попадание по мячу

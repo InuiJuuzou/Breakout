@@ -43,7 +43,7 @@ void BreakBox::Update()
 void BreakBox::Draw() const
 {
 	if (isActive) {
-	DrawRectangleRounded(GetRect(), 0.7,5, m_color);
+		DrawRectangleRounded(GetRect(), 0.7,5, m_color);
 	}
 }
 

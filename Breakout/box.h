@@ -1,6 +1,5 @@
 #pragma once
 
-#include "raylib.h"
 #include "GameObject.h"
 
 class Box : public IGameObject
@@ -15,11 +14,12 @@ public:
 	{}
 	~Box() override;
 
-	Rectangle GetRect() const;
+	Rectangle GetRect() const override;
 
 	void Update() override;
 	void Draw() const override;
 	void OnCollision() override;
+	bool IsActive() const override { return true; }
 
 	float GetWidth() const { return m_width; }
 
@@ -57,6 +57,7 @@ public:
 	void Update() override;
 	void Draw() const override;
 	void OnCollision() override;
+	bool IsActive() const override { return isActive; }
 
 private:
 	bool isActive = true;

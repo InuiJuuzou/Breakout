@@ -1,5 +1,4 @@
 #pragma once
-#include "raylib.h"
 #include "GameObject.h"
 
 class Ball : public IGameObject
@@ -12,6 +11,8 @@ public:
 	void Update() override;
 	void Draw() const override;
 	void OnCollision() override;
+	Rectangle GetRect() const override;
+	bool IsActive() const override { return true; }
 
 	bool CheckCollision(Rectangle rect);
 
