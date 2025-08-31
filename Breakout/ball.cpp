@@ -1,8 +1,51 @@
 #include "ball.h"
 
-void Ball::Draw()
+Ball::Ball(float speadX, float speadY, int radius) : m_ballSpeadX(speadX), m_ballSpeadY(speadY), m_ballRadius(radius)
 {
-	DrawCircleV(ballPosition, ballRadius, WHITE);
+	m_ballPosition = GeneratorRandomPosition();
+}
+
+Ball::Ball(Vector2 position, float speadX, float speadY, int radius) : m_ballPosition(position), m_ballSpeadX(speadX), m_ballSpeadY(speadY), m_ballRadius(radius)
+{
+}
+
+Ball::~Ball()
+{
+}
+
+void Ball::Update()
+{
+	m_ballPosition.x += m_ballSpeadX * GetFrameTime();//дл€ более точной скорости при разной герцовки
+	m_ballPosition.y += m_ballSpeadY * GetFrameTime();
+
+	//ѕроверка вылета за пределы экрана путем изменени€ вектора скорости
+	if (m_ballPosition.y >= (GetScreenHeight() - m_ballRadius))
+	{
+		//проигрышь
+		m_ballSpeadY *= -1.0f;//заглушка
+	}
+	if (m_ballPosition.y <= m_ballRadius)
+	{
+		m_ballSpeadY *= -1.0f;
+	}
+	if (m_ballPosition.x >= (GetScreenWidth() - m_ballRadius) || m_ballPosition.x <= m_ballRadius)
+	{
+		m_ballSpeadX *= -1.0f;
+	}
+}
+
+void Ball::Draw() const
+{
+	DrawCircleV(m_ballPosition, m_ballRadius, WHITE);
+}
+
+void Ball::CheckCollision(Rectangle rect)
+{
+	//ѕопадание по м€чу
+	if (CheckCollisionCircleRec(m_ballPosition, m_ballRadius, rect))
+	{
+		m_ballSpeadY *= -1.0f;
+	}
 }
 
 Vector2 Ball::GeneratorRandomPosition()

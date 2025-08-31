@@ -1,7 +1,10 @@
 #pragma once
 #include <vector>
+#include "GameObject.h"
 
-class IGameObject;
+#define WIDTH 800
+#define HEIGTH 600
+#define FPS 60
 
 class GameManager
 {

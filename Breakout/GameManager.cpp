@@ -1,5 +1,4 @@
 #include "GameManager.h"
-#include "GameObject.h"
 
 GameManager::GameManager()
 {
