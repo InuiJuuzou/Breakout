@@ -19,6 +19,10 @@ void Box::Draw() const
 	DrawRectangleRec(GetRect(), m_color);
 }
 
+void Box::OnCollision()
+{
+}
+
 void Racket::Update()
 {
 	//управление
@@ -38,5 +42,12 @@ void BreakBox::Update()
 
 void BreakBox::Draw() const
 {
+	if (isActive) {
 	DrawRectangleRounded(GetRect(), 0.7,5, m_color);
+	}
+}
+
+void BreakBox::OnCollision()
+{
+	isActive = false;
 }

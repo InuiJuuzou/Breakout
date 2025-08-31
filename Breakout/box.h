@@ -19,6 +19,7 @@ public:
 
 	void Update() override;
 	void Draw() const override;
+	void OnCollision() override;
 
 	float GetWidth() const { return m_width; }
 
@@ -55,4 +56,8 @@ public:
 
 	void Update() override;
 	void Draw() const override;
+	void OnCollision() override;
+
+private:
+	bool isActive = true;
 };

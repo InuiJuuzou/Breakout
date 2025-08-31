@@ -39,13 +39,20 @@ void Ball::Draw() const
 	DrawCircleV(m_ballPosition, m_ballRadius, WHITE);
 }
 
-void Ball::CheckCollision(Rectangle rect)
+void Ball::OnCollision()
+{
+	m_ballSpeadY *= -1.0f;
+}
+
+bool Ball::CheckCollision(Rectangle rect)
 {
 	//Попадание по мячу
-	if (CheckCollisionCircleRec(m_ballPosition, m_ballRadius, rect))
-	{
-		m_ballSpeadY *= -1.0f;
+	bool collide = CheckCollisionCircleRec(m_ballPosition, m_ballRadius, rect);
+	if (collide) {
+		OnCollision();
 	}
+
+	return collide;
 }
 
 Vector2 Ball::GeneratorRandomPosition()

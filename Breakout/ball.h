@@ -11,8 +11,9 @@ public:
 
 	void Update() override;
 	void Draw() const override;
+	void OnCollision() override;
 
-	void CheckCollision(Rectangle rect);
+	bool CheckCollision(Rectangle rect);
 
 private:
 	Vector2 GeneratorRandomPosition();
